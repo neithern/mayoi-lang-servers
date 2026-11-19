@@ -1,0 +1,16 @@
+{
+  "name": "vala",
+  "displayName": "Vala",
+  "version": "1.0.0",
+  "description": "Go to Definition, hovers, completions and problems in Vala and VAPI files, with vala-language-server",
+  "enabled": false,
+  "contributes": {
+    "settings": {
+      "path": { "type": "string", "default": "vala-language-server", "description": "The vala-language-server program, by name or path" }
+    },
+    "languageServers": [
+      { "id": "vala.server", "languages": ["vala"], "command": "${settings.path}",
+        "install": "brew install vala-language-server" }
+    ]
+  }
+}
