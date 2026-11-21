@@ -3,7 +3,7 @@
 .PHONY: check install
 
 check:
-	@for p in vala swift; do \
+	@for p in vala swift java; do \
 		printf '%-8s ' "$$p"; \
 		python3 scripts/check.py $$p; \
 	done
