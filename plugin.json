@@ -1,0 +1,65 @@
+{
+  "name": "mayoi-lang-servers",
+  "displayName": "Extra Language Servers",
+  "version": "1.0.0",
+  "description": "Vala, Swift and Java for Mayoi: go to definition, hovers, completions and problems",
+  "enabled": false,
+  "contributes": {
+    "settings": {
+      "valaPath": {
+        "type": "string",
+        "default": "vala-language-server",
+        "description": "The vala-language-server program, by name or path"
+      },
+      "swiftPath": {
+        "type": "string",
+        "default": "sourcekit-lsp",
+        "description": "The sourcekit-lsp program, by name or path"
+      },
+      "javaPath": {
+        "type": "string",
+        "default": "jdtls",
+        "description": "The Java server, by name or path: jdtls, or jj-language-server"
+      },
+      "javaArgs": {
+        "type": "array",
+        "default": [],
+        "description": "Its arguments; jj-language-server gets --stdio when they are left as they are"
+      }
+    },
+    "languageServers": [
+      {
+        "id": "mayoi-lang-servers.vala",
+        "languages": [
+          "vala"
+        ],
+        "command": "${settings.valaPath}",
+        "install": "brew install vala-language-server"
+      },
+      {
+        "id": "mayoi-lang-servers.swift",
+        "languages": [
+          "swift"
+        ],
+        "command": "${settings.swiftPath}",
+        "install": "xcode-select --install"
+      },
+      {
+        "id": "mayoi-lang-servers.java",
+        "languages": [
+          "java"
+        ],
+        "command": "${settings.javaPath}",
+        "args": [
+          "${settings.javaArgs}"
+        ],
+        "programArgs": {
+          "jj-language-server": [
+            "--stdio"
+          ]
+        },
+        "install": "brew install jdtls    # or: npm install -g jj-language-server"
+      }
+    ]
+  }
+}
