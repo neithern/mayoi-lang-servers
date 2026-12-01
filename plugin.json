@@ -2,7 +2,7 @@
   "name": "mayoi-lang-servers",
   "displayName": "Extra Language Servers",
   "version": "1.0.0",
-  "description": "Vala, Swift and Java for Mayoi: go to definition, hovers, completions and problems",
+  "description": "Vala, Swift, Java and Lua for Mayoi: go to definition, hovers, completions and problems",
   "enabled": false,
   "contributes": {
     "settings": {
@@ -25,6 +25,11 @@
         "type": "array",
         "default": [],
         "description": "Its arguments; jj-language-server gets --stdio when they are left as they are"
+      },
+      "luaPath": {
+        "type": "string",
+        "default": "lua-language-server",
+        "description": "The lua-language-server program, by name or path"
       }
     },
     "languageServers": [
@@ -59,6 +64,14 @@
           ]
         },
         "install": "brew install jdtls    # or: npm install -g jj-language-server"
+      },
+      {
+        "id": "mayoi-lang-servers.lua",
+        "languages": [
+          "lua"
+        ],
+        "command": "${settings.luaPath}",
+        "install": "brew install lua-language-server"
       }
     ]
   }

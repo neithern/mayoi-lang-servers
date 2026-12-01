@@ -1,7 +1,7 @@
 # mayoi-lang-servers
 
 Language server plugins for [Mayoi](https://github.com/sorrycc/Mayoi) that it
-does not bundle: **Vala**, **Swift** and **Java**.
+does not bundle: **Vala**, **Swift**, **Java** and **Lua**.
 
 Mayoi ships five language servers of its own — Go, C/C++, TypeScript, Python
 and Rust — as folders under `plugins/` in its repository. These are the ones
@@ -9,7 +9,7 @@ it leaves out.
 
 ## Two ways to install
 
-**As one plugin.** The `plugin.json` at the root declares all three servers,
+**As one plugin.** The `plugin.json` at the root declares all four servers,
 each with its own `path` setting. One entry in the Plugins page turns all of
 them on or off.
 
@@ -17,21 +17,22 @@ them on or off.
 mkdir -p ~/.mayoi/plugins && cp -R "$(pwd)" ~/.mayoi/plugins/mayoi-lang-servers
 ```
 
-**As three plugins.** Each folder under `vala/`, `swift/` and `java/` is a
+**As four plugins.** Each folder under `vala/`, `swift/`, `java/` and `lua/` is a
 plugin of its own, so one language can be turned on without the others.
 
 ```sh
-./install.sh          # copies the three folders into ~/.mayoi/plugins
+./install.sh          # copies the four folders into ~/.mayoi/plugins
 ```
 
 Both read the same settings; the root plugin's are named `valaPath`,
-`swiftPath`, `javaPath` and `javaArgs` so they cannot collide.
+`swiftPath`, `javaPath`, `javaArgs` and `luaPath` so they cannot collide.
 
 | Language | Server | Language id | Install |
 |---|---|---|---|
 | Vala | `vala-language-server` | `vala` | `brew install vala-language-server` |
 | Swift | `sourcekit-lsp` | `swift` | ships with Xcode |
 | Java | **`jdtls` (default)**, or `jj-language-server` | `java` | `brew install jdtls`, or `npm install -g jj-language-server` |
+| Lua | `lua-language-server` | `lua` | `brew install lua-language-server` |
 
 Every server follows the shape of Mayoi's bundled ones:
 
@@ -100,10 +101,18 @@ brew install jdtls                                 # or:
 npm install -g jj-language-server
 ```
 
+**Lua.** `lua-language-server` works out of the box on lone `.lua` files and
+folders. A `.luarc.json` (or `.luarc.jsonc`) in the project root sets the Lua
+version, globals and workspace libraries when needed.
+
+```sh
+brew install lua-language-server
+```
+
 ## What Mayoi asks a server
 
 The language server client of Mayoi implements `hover`, `definition`,
-`completion`, `formatting` and `publishDiagnostics`. All three servers offer
+`completion`, `formatting` and `publishDiagnostics`. All four servers offer
 more — `references`, `rename`, `documentSymbol`, `codeAction`, `inlayHint` —
 that the client does not ask for yet, so they do not show.
 
@@ -115,7 +124,7 @@ nothing to install from by name. These are dropped in by hand.
 ## Verify
 
 ```sh
-make check     # the three manifests: named for their folder, off by default
+make check     # the four manifests: named for their folder, off by default
 ```
 
 ## License
