@@ -16,6 +16,11 @@
         "default": "sourcekit-lsp",
         "description": "The sourcekit-lsp program, by name or path"
       },
+      "swiftArgs": {
+        "type": "array",
+        "default": [],
+        "description": "Extra arguments passed to sourcekit-lsp"
+      },
       "javaPath": {
         "type": "string",
         "default": "jdtls",
@@ -30,6 +35,11 @@
         "type": "string",
         "default": "lua-language-server",
         "description": "The lua-language-server program, by name or path"
+      },
+      "luaArgs": {
+        "type": "array",
+        "default": [],
+        "description": "Extra arguments passed to lua-language-server"
       }
     },
     "languageServers": [
@@ -47,6 +57,9 @@
           "swift"
         ],
         "command": "${settings.swiftPath}",
+        "args": [
+          "${settings.swiftArgs}"
+        ],
         "install": "xcode-select --install"
       },
       {
@@ -63,7 +76,7 @@
             "--stdio"
           ]
         },
-        "install": "brew install jdtls    # or: npm install -g jj-language-server"
+        "install": "brew install jdtls"
       },
       {
         "id": "mayoi-lang-servers.lua",
@@ -71,6 +84,9 @@
           "lua"
         ],
         "command": "${settings.luaPath}",
+        "args": [
+          "${settings.luaArgs}"
+        ],
         "install": "brew install lua-language-server"
       }
     ]

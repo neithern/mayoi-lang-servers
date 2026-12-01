@@ -32,7 +32,7 @@
             "--stdio"
           ]
         },
-        "install": "brew install jdtls    # or: npm install -g jj-language-server"
+        "install": "brew install jdtls"
       }
     ]
   }

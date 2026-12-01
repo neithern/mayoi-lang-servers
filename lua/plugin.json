@@ -6,10 +6,11 @@
   "enabled": false,
   "contributes": {
     "settings": {
-      "path": { "type": "string", "default": "lua-language-server", "description": "The lua-language-server program, by name or path" }
+      "path": { "type": "string", "default": "lua-language-server", "description": "The lua-language-server program, by name or path" },
+      "args": { "type": "array", "default": [], "description": "Extra arguments passed to lua-language-server" }
     },
     "languageServers": [
-      { "id": "lua.server", "languages": ["lua"], "command": "${settings.path}",
+      { "id": "lua.server", "languages": ["lua"], "command": "${settings.path}", "args": ["${settings.args}"],
         "install": "brew install lua-language-server" }
     ]
   }

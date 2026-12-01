@@ -10,8 +10,14 @@ it leaves out.
 ## Two ways to install
 
 **As one plugin.** The `plugin.json` at the root declares all four servers,
-each with its own `path` setting. One entry in the Plugins page turns all of
-them on or off.
+each with its own settings. One entry in the Plugins page turns all of them on
+or off.
+
+```sh
+mayoi plugin install neithern/mayoi-lang-servers
+```
+
+Or copy a local clone directly:
 
 ```sh
 mkdir -p ~/.mayoi/plugins && cp -R "$(pwd)" ~/.mayoi/plugins/mayoi-lang-servers
@@ -25,7 +31,8 @@ plugin of its own, so one language can be turned on without the others.
 ```
 
 Both read the same settings; the root plugin's are named `valaPath`,
-`swiftPath`, `javaPath`, `javaArgs` and `luaPath` so they cannot collide.
+`swiftPath`, `swiftArgs`, `javaPath`, `javaArgs`, `luaPath` and `luaArgs` so
+they cannot collide.
 
 | Language | Server | Language id | Install |
 |---|---|---|---|
@@ -112,19 +119,21 @@ brew install lua-language-server
 ## What Mayoi asks a server
 
 The language server client of Mayoi implements `hover`, `definition`,
-`completion`, `formatting` and `publishDiagnostics`. All four servers offer
-more — `references`, `rename`, `documentSymbol`, `codeAction`, `inlayHint` —
-that the client does not ask for yet, so they do not show.
+`typeDefinition`, `implementation`, `references`, `completion`, `formatting`,
+`codeAction` and `publishDiagnostics`. Servers may offer more — such as
+`rename`, `documentSymbol` and `inlayHint` — that the client does not ask for
+yet, so they do not show.
 
 ## Why not the plugin index
 
-Mayoi's index (`mayoi-editor/plugins`) answers with an empty list, so there is
-nothing to install from by name. These are dropped in by hand.
+Mayoi's index (`mayoi-editor/plugins`) answers with an empty list, so install
+directly from GitHub with `mayoi plugin install neithern/mayoi-lang-servers` or
+copy the folders by hand.
 
 ## Verify
 
 ```sh
-make check     # the four manifests: named for their folder, off by default
+make check     # checks all four sub-plugin manifests and the root plugin.json
 ```
 
 ## License
